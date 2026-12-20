@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HackerRank · Round 1 · GITAM Vizag · Free Entry</title>
+<meta name="claude:search" content="Single-page event site for the HackerRank college hackathon at GITAM University, Visakhapatnam. Round 1 is free on December 26, 2026; Round 2 is on January 23, 2027 with a ₹45,000 prize pool. Deep indigo design with a periwinkle accent, an animated satin-wave hero, a typing code-editor panel, a full-width prize slab, wave dividers, a large-type scrolling highlights strip and a tap ring. Includes a free registration form, address and contacts.">
+<meta name="description" content="HackerRank Round 1 is on December 26, 2026, 10:00 AM to 6:00 PM at GITAM Vizag. Free entry (₹0), ₹45,000 prize pool and HackerRank goodies. Register now.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HackerRank · Round 1 · Dec 26, 2026">
+<meta property="og:description" content="Round 1: December 26, 10 AM to 6 PM at GITAM Vizag. Free entry, ₹45,000 prize pool.">
+<meta property="og:image" content="/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HackerRank · Round 1 · Dec 26, 2026">
+<meta name="twitter:description" content="Round 1: December 26, 10 AM to 6 PM at GITAM Vizag. Free entry, ₹45,000 prize pool.">
+<meta name="twitter:image" content="/og-preview.png">
+<meta name="theme-color" content="#07041a">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --h: 248; /* one hue for every dark tone */
+  --bg: hsl(var(--h) 62% 5.5%);
+  --surface: hsl(var(--h) 46% 9.5%);
+  --surface-2: hsl(var(--h) 40% 14%);
+  --border: hsl(var(--h) 32% 24%);
+  --text: hsl(var(--h) 60% 97%);
+  --muted: hsl(var(--h) 28% 75%);
+  --accent: hsl(250 100% 80%);
+  --accent-ink: hsl(var(--h) 70% 8%);
+  --accent-rgb: 170 153 255;
+  --hue-rgb: 70 50 255;
+
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2.5rem; --s-5: 4rem; --s-6: 6rem;
+  --t-sm: .9375rem; --t-base: 1.0625rem; --t-lg: 1.25rem; --t-xl: clamp(1.75rem, 4.2vw, 3rem); --t-2xl: clamp(2.25rem, 6vw, 4rem);
+  --t-hero: clamp(2.5rem, 10vw, 6rem);
+  --r-sm: .5rem; --r-md: 1rem; --r-pill: 999px;
+  --shadow-sm: 0 2px 12px rgb(var(--hue-rgb) / .22);
+  --shadow-md: 0 16px 44px -14px rgb(var(--hue-rgb) / .5);
+  --shadow-accent: 0 10px 34px -8px rgb(var(--accent-rgb) / .6);
+  --edge: max(var(--s-3), env(safe-area-inset-left, 0px));
+}
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; overflow-x: clip; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif; font-size: var(--t-base); font-weight: 400; line-height: 1.6;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+h1, h2, h3 { font-weight: 800; line-height: 1.05; letter-spacing: -.03em; margin: 0; }
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--edge); }
+.mono, .num { font-variant-numeric: slashed-zero tabular-nums; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; }
+.num { font-weight: 600; }
+
+/* eased multi-stop gradients */
+.hero-bg {
+  background:
+    radial-gradient(70% 55% at 8% 100%,
+      rgb(var(--accent-rgb) / .17) 0%, rgb(var(--accent-rgb) / .14) 12%, rgb(var(--accent-rgb) / .1) 26%,
+      rgb(var(--accent-rgb) / .055) 42%, rgb(var(--accent-rgb) / .02) 60%, rgb(var(--accent-rgb) / .005) 80%, transparent 100%),
+    radial-gradient(120% 85% at 88% 0%,
+      rgb(var(--hue-rgb) / .42) 0%, rgb(var(--hue-rgb) / .36) 8%, rgb(var(--hue-rgb) / .28) 18%,
+      rgb(var(--hue-rgb) / .19) 30%, rgb(var(--hue-rgb) / .1) 44%, rgb(var(--hue-rgb) / .04) 60%,
+      rgb(var(--hue-rgb) / .01) 78%, transparent 100%),
+    linear-gradient(180deg,
+      var(--bg) 0%, hsl(var(--h) 55% 6.2%) 20%, hsl(var(--h) 52% 7.2%) 40%,
+      hsl(var(--h) 49% 8.2%) 60%, hsl(var(--h) 47% 9%) 80%, var(--surface) 100%);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  font-weight: 700; font-size: var(--t-base); border-radius: .25rem; padding: 1rem 1.75rem;
+  border: 0; cursor: pointer; text-decoration: none; font-family: inherit;
+  transition: transform .16s ease;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 5px 5px 0 rgb(var(--accent-rgb) / .35), 0 18px 40px -12px rgb(var(--accent-rgb) / .5); }
+.btn-primary:hover { transform: translate3d(-2px, -2px, 0); }
+.btn-primary:active { transform: translate3d(3px, 3px, 0); }
+
+/* highlight: square marker that protrudes past the text edge */
+.hl { display: inline-block; white-space: nowrap; background: var(--accent); color: var(--accent-ink); font-weight: 800;
+  padding: .1em .55em; margin: 0 .4em 0 -.55em; line-height: 1.3; border-radius: .2rem; transform: rotate(-1deg); box-shadow: 3px 3px 0 rgb(var(--hue-rgb) / .55); }
+
+
+/* hero ledger */
+.ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-3); margin: 0; }
+.ledger > div { border-top: 1px solid var(--border); padding: var(--s-3) 0 var(--s-4); }
+.ledger dt, .spec dt { color: var(--muted); font-size: var(--t-sm); font-weight: 500; }
+.ledger dd { margin: .4rem 0 0; font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.25; letter-spacing: -.01em; }
+@media (min-width: 48rem) { .ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* spec sheet */
+.spec { margin: 0; border-bottom: 1px solid var(--border); }
+.spec > div { display: grid; gap: .35rem; padding: 2rem 0; border-top: 1px solid var(--border); }
+.spec dd { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing: -.01em; }
+.spec dd small { display: block; margin-top: .25rem; font-size: var(--t-sm); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+@media (min-width: 48rem) { .spec > div { grid-template-columns: 16rem 1fr; gap: var(--s-4); } }
+
+/* rounds */
+.round { border-top: 2px solid var(--accent); padding-top: var(--s-2); }
+.round .big { font-size: clamp(5rem, 16vw, 10rem); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgb(var(--accent-rgb) / .8); font-variant-numeric: slashed-zero tabular-nums; }
+
+blockquote.pull {
+  margin: 0; font-weight: 700; font-size: var(--t-xl); line-height: 1.2; letter-spacing: -.02em;
+  hanging-punctuation: first; text-indent: -.45em; max-width: 30ch; text-wrap: balance;
+}
+blockquote.pull + p { margin: var(--s-2) 0 0; color: var(--muted); font-weight: 500; font-size: var(--t-sm); }
+
+label { display: block; font-weight: 500; font-size: var(--t-sm); margin-bottom: .4rem; }
+input {
+  width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text); font: inherit; font-weight: 400;
+  border: 1px solid var(--border); border-radius: var(--r-sm); padding: .8rem .9rem;
+}
+input::placeholder { color: var(--muted); opacity: .8; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
+.btn:focus-visible { border-radius: .25rem; }
+a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+
+/* scrolling highlights: big type, no chips */
+.marquee { overflow: hidden; background: var(--bg); border-block: 1px solid var(--border); isolation: isolate; }
+.marquee-track { display: flex; width: max-content; animation: scroll 40s linear infinite; will-change: transform; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-3) var(--s-4) var(--s-5); margin: 0; list-style: none; }
+.marquee li { font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: slashed-zero tabular-nums; display: flex; align-items: center; gap: var(--s-4); }
+.marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+.marquee li::after { content: ""; width: .6rem; height: .6rem; background: var(--accent); transform: rotate(45deg); flex: none; }
+@keyframes scroll { to { transform: translate3d(-33.3333%, 0, 0); } }
+
+/* hero fades in as one group (no double-opacity seams) */
+.hero-group { isolation: isolate; animation: fadeIn .7s ease-out both; will-change: opacity; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* pointer-following effects */
+
+/* drifting gradient blobs in the hero */
+.blob { position: absolute; width: min(38rem, 120vw); aspect-ratio: 1; border-radius: 50%; pointer-events: none; will-change: transform;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / .24) 0, rgb(var(--accent-rgb) / .19) 15%, rgb(var(--accent-rgb) / .12) 32%, rgb(var(--accent-rgb) / .06) 50%, rgb(var(--accent-rgb) / .02) 68%, transparent 100%); }
+.blob-a { top: -12rem; right: -10rem; animation: drift 16s ease-in-out infinite alternate; }
+.blob-b { bottom: -16rem; left: -12rem; background: radial-gradient(circle, rgb(var(--hue-rgb) / .34) 0, rgb(var(--hue-rgb) / .27) 15%, rgb(var(--hue-rgb) / .17) 32%, rgb(var(--hue-rgb) / .08) 50%, rgb(var(--hue-rgb) / .025) 68%, transparent 100%); animation: drift 21s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate3d(-3rem, 2.5rem, 0) scale(1.12); } }
+.hero-bg > .wrap { position: relative; z-index: 1; }
+.tap-ripple { position: fixed; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 22px rgb(var(--accent-rgb) / .5); pointer-events: none; z-index: 50; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-group, .marquee-track, .blob { animation: none; }
+  .marquee { overflow-x: auto; }
+  .marquee-track ul + ul { display: none; }
+  .btn { transition: none; } html { scroll-behavior: auto; }
+  .tap-ripple { display: none; }
+}
+
+/* code editor panel */
+.editor { background: hsl(var(--h) 58% 4.5%); border: 1px solid var(--border); border-radius: .5rem; overflow: hidden; font-size: .9rem;
+  box-shadow: 0 30px 80px -24px rgb(var(--hue-rgb) / .65), 0 0 0 1px rgb(var(--accent-rgb) / .1); }
+.ed-bar { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.ed-dot { width: .6rem; height: .6rem; background: var(--border); }
+.ed-dot:first-child { background: var(--accent); }
+.ed-file { margin-left: .75rem; color: var(--muted); font-size: var(--t-sm); }
+.ed-code { margin: 0; padding: 1.25rem; min-height: 11rem; white-space: pre-wrap; word-break: break-word; line-height: 1.75; color: var(--text); }
+.ed-code .k { color: var(--accent); } .ed-code .c { color: var(--muted); }
+.ed-tests { list-style: none; margin: 0; padding: 0 1.25rem 1.25rem; display: grid; gap: .35rem; min-height: 7.5rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; }
+.ed-tests li { opacity: 0; transform: translate3d(0, 4px, 0); transition: opacity .25s ease, transform .25s ease; }
+.ed-tests li.on { opacity: 1; transform: none; }
+.ed-tests b { color: var(--accent); font-weight: 700; margin-right: .5ch; }
+.cursor-blink { display: inline-block; width: .55ch; height: 1.1em; background: var(--accent); vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* full-bleed prize slab */
+.slab { color: var(--accent-ink); background: linear-gradient(180deg, hsl(250 100% 81%) 0%, hsl(250 100% 80%) 20%, hsl(251 100% 78%) 40%, hsl(252 100% 76%) 60%, hsl(253 100% 74%) 80%, hsl(254 100% 72%) 100%); }
+.slab-label { margin: 0; font-weight: 700; font-size: var(--t-lg); }
+.slab-num { font-size: clamp(4.5rem, 19vw, 14rem); font-weight: 800; letter-spacing: -.05em; line-height: .95; margin: .1em 0 .15em; font-variant-numeric: slashed-zero tabular-nums; }
+.slab-sub { margin: 0; max-width: 36ch; font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<header class="hero-bg min-h-[100svh] flex items-center relative" style="overflow:clip">
+  <canvas id="satin" aria-hidden="true" class="absolute inset-0 w-full h-full" style="-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,rgba(0,0,0,.6) 75%,rgba(0,0,0,.2) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,rgba(0,0,0,.6) 75%,rgba(0,0,0,.2) 90%,transparent 100%)"></canvas>
+  <div class="wrap py-16">
+    <div class="hero-group">
+      
+      <div class="grid gap-14 lg:grid-cols-[1.15fr_1fr] items-center">
+      <div>
+      <h1 id="title" style="font-size:var(--t-hero); max-width:12ch;" aria-label="HackerRank">HackerRank</h1>
+      <p class="mt-6" style="font-size:clamp(1.3rem, 2.8vw, 1.9rem); max-width:32ch; color:var(--muted); font-weight:500; line-height:1.35;">Win a <span class="num">₹45,000</span> prize pool plus HackerRank goodies.</p>
+      <p class="mt-5" style="max-width:48ch; font-size:var(--t-lg);">Round 1 is on <span class="num">December 26</span>, <span class="num">10:00 AM to 6:00 PM</span>, at GITAM Vizag. Free registration is open now.</p>
+      <div class="mt-10">
+        <a href="#register" class="btn btn-primary">Register for Free</a>
+      </div>
+      </div>
+      <div class="editor" aria-hidden="true">
+        <div class="ed-bar"><span class="ed-dot"></span><span class="ed-dot"></span><span class="ed-dot"></span><span class="ed-file mono">solution.py</span></div>
+        <pre class="ed-code mono" id="code"></pre>
+        <ul class="ed-tests mono" id="tests"></ul>
+      </div>
+      </div>
+      <dl class="ledger mt-24">
+        <div><dt>Date</dt><dd class="num">December 26, 2026</dd></div>
+        <div><dt>Time</dt><dd class="num">10:00 AM – 6:00 PM</dd></div>
+        <div><dt>Venue</dt><dd>GITAM Vizag</dd></div>
+        <div><dt>Round 1</dt><dd><span class="hl num">Free (₹0)</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<!-- layered wave divider -->
+<div style="background:var(--surface)" aria-hidden="true">
+  <svg viewBox="0 0 1440 96" preserveAspectRatio="none" class="block w-full h-14 sm:h-20">
+    <path style="fill:hsl(var(--h) 55% 7.5%)" d="M0 38 C240 104 480 0 720 40 S1200 92 1440 28 V96 H0Z"/>
+    <path style="fill:var(--bg)" d="M0 64 C260 8 520 104 780 62 S1220 18 1440 68 V96 H0Z"/>
+  </svg>
+</div>
+
+<div class="marquee" aria-label="Event highlights">
+  <div class="marquee-track">
+    <ul><li>₹45,000 prize pool</li><li>HackerRank goodies</li><li>Round 1 is free</li><li>December 26 at GITAM Vizag</li><li>Round 2 on January 23</li></ul>
+    <ul aria-hidden="true"><li>₹45,000 prize pool</li><li>HackerRank goodies</li><li>Round 1 is free</li><li>December 26 at GITAM Vizag</li><li>Round 2 on January 23</li></ul>
+    <ul aria-hidden="true"><li>₹45,000 prize pool</li><li>HackerRank goodies</li><li>Round 1 is free</li><li>December 26 at GITAM Vizag</li><li>Round 2 on January 23</li></ul>
+  </div>
+</div>
+
+<section class="slab py-24 md:py-32" aria-label="Prize pool">
+  <div class="wrap">
+    <p class="slab-label">Prize pool</p>
+    <div class="slab-num num" id="prize">₹45,000</div>
+    <p class="slab-sub">plus HackerRank goodies. Round 1 costs ₹0 to enter.</p>
+  </div>
+</section>
+
+<main>
+  <section class="py-24 md:py-32" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h" style="font-size:var(--t-2xl)">About the event</h2>
+      <p class="mt-4" style="max-width:56ch; color:var(--muted); font-weight:500;">Round 1 of HackerRank is being held at GITAM Vizag on <span class="num">December 26, 2026</span>, from <span class="num">10:00 AM to 6:00 PM</span>. It is the first stage: bring a team, take on a problem and build a working answer. Entry is completely free.</p>
+
+      <dl class="spec mt-14">
+        <div><dt>Date and time</dt><dd><span class="num">December 26, 2026</span>, <span class="num">10:00 AM – 6:00 PM</span></dd></div>
+        <div><dt>Venue</dt><dd>GITAM University<small>Gandhi Nagar, Rushikonda, Visakhapatnam – <span class="num">530045</span></small></dd></div>
+        <div><dt>Round 1 fee</dt><dd><span class="hl num">Free (₹0)</span></dd></div>
+        <div><dt>Prizes</dt><dd><span class="num">₹45,000</span> prize pool + HackerRank goodies</dd></div>
+      </dl>
+
+      <figure class="mt-28 m-0">
+        <blockquote class="pull">“Great teams don’t wait for the perfect idea. They build, break it and solve the problem in front of them.”</blockquote>
+        <p>From the HackerRank organizers</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="rounds" class="py-24 md:py-32" style="border-top:1px solid var(--border)" aria-labelledby="rounds-h">
+    <div class="wrap">
+      <h2 id="rounds-h" style="font-size:var(--t-2xl)">Rounds and progression</h2>
+      <p class="mt-4" style="max-width:50ch; color:var(--muted); font-weight:500;">Selected Round 1 winners advance to Round 2.</p>
+      <ol class="mt-16 list-none p-0 m-0 grid gap-16 md:grid-cols-2">
+        <li class="round">
+          <div class="big" aria-hidden="true">1</div>
+          <h3 class="mt-6" style="font-size:clamp(1.4rem, 3vw, 2rem)">Round 1: free entry</h3>
+          <p class="mt-3 mb-0"><span class="num">December 26, 2026</span>, <span class="num">10:00 AM – 6:00 PM</span>, at GITAM Vizag.</p>
+          <p class="mt-2 mb-0" style="color:var(--muted); font-weight:500;">Fee: <span class="hl num">₹0</span> No money needed to register.</p>
+        </li>
+        <li class="round">
+          <div class="big" aria-hidden="true">2</div>
+          <h3 class="mt-6" style="font-size:clamp(1.4rem, 3vw, 2rem)">Round 2: selected winners only</h3>
+          <p class="mt-3 mb-0"><span class="num">January 23, 2027</span>. Open only to selected Round 1 winners.</p>
+          <p class="mt-2 mb-0" style="color:var(--muted); font-weight:500;">Fee: around <span class="num">₹600</span>, paid only if you advance. Compete for the <span class="num">₹45,000</span> prize pool and HackerRank goodies.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="register" class="py-24 md:py-32" style="background:linear-gradient(180deg, var(--bg) 0%, hsl(var(--h) 58% 6.2%) 15%, hsl(var(--h) 54% 7.4%) 35%, hsl(var(--h) 50% 8.6%) 60%, var(--surface) 100%); border-top:1px solid var(--border);" aria-labelledby="reg-h">
+    <div class="wrap">
+      <div class="grid gap-14 lg:grid-cols-2 lg:gap-24 items-start">
+      <div>
+      <h2 id="reg-h" style="font-size:var(--t-2xl)">Register for Round 1</h2>
+      <p class="mt-6" style="max-width:44ch; color:var(--muted); font-weight:500; font-size:var(--t-lg);">Registration is completely free: <span class="hl num" >₹0</span> to register for Round 1, with no payment required. The fee of around <span class="num">₹600</span> applies only to teams selected for Round 2. Round 1 is on <span class="num">December 26</span> at GITAM Vizag.</p>
+
+      </div>
+      <form id="reg-form" class="grid gap-6" novalidate>
+        <div><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="Your full name"></div>
+        <div><label for="college">College</label><input id="college" name="college" type="text" autocomplete="organization" required placeholder="Your college"></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@college.edu"></div>
+        <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" style="font-variant-numeric: slashed-zero tabular-nums;"></div>
+        <div><label for="team">Team name</label><input id="team" name="team" type="text" placeholder="Your team name"></div>
+        <div><button type="submit" class="btn btn-primary">Confirm Free Spot</button></div>
+        <p id="msg" role="status" aria-live="polite" class="m-0" style="font-weight:500; min-height:1.6em;"></p>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-24" style="background:var(--surface); border-top:1px solid var(--border);">
+  <div class="wrap">
+    <p class="m-0" style="font-weight:800; font-size:var(--t-lg); letter-spacing:-.02em;">HackerRank</p>
+    <address class="mt-3 mb-0" style="font-style:normal; color:var(--muted); font-weight:500; font-size:var(--t-sm); max-width:36ch;">
+      GITAM (Deemed to be University)<br>Gandhi Nagar, Rushikonda<br>Visakhapatnam – <span class="num">530045</span><br>Andhra Pradesh, India
+    </address>
+    <p class="mt-3 mb-0" style="font-size:var(--t-sm);"><a href="https://www.google.com/maps/search/?api=1&amp;query=GITAM+University+Rushikonda+Visakhapatnam" target="_blank" rel="noopener">View on Google Maps</a></p>
+    <ul class="mt-6 mb-0 p-0 list-none grid gap-2" style="font-size:var(--t-sm); font-weight:500;">
+      <li><span style="color:var(--muted);">Phone: </span><a href="tel:8328425270" class="mono">8328425270</a></li>
+      <li><span style="color:var(--muted);">Alternate phone: </span><a href="tel:6302696042" class="mono">6302696042</a></li>
+      <li><span style="color:var(--muted);">Email: </span><a href="mailto:hackerrank.gitamvizag@gmail.com">hackerrank.gitamvizag@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* registration form */
+  var form = document.getElementById('reg-form'), msg = document.getElementById('msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = ['name', 'college', 'email', 'phone'].filter(function (id) { return !form[id].value.trim(); });
+    if (missing.length) {
+      msg.style.color = 'var(--accent)';
+      msg.textContent = 'Add your ' + missing.join(', ') + ' to register.';
+      form[missing[0]].focus();
+      return;
+    }
+    msg.style.color = 'var(--text)';
+    msg.textContent = 'Your free spot for Round 1 is confirmed. Entry is ₹0, so there is nothing to pay.';
+    form.reset();
+  });
+
+  /* animated satin-wave hero background */
+  var cv = document.getElementById('satin'), cx = cv.getContext('2d'), W = 0, H = 0, live = true;
+  var HUE = '70,50,255', ACC = '170,153,255', bands = [];
+  for (var i = 0; i < 7; i++) bands.push({ y: .18 + i * .085, amp: 26 + i * 8, f: .8 + i * .11, sp: .22 + i * .045, ph: i * 1.37, th: 70 + i * 10, c: i % 2 ? ACC : HUE });
+  function size() { var d = Math.min(window.devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(t) {
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    var step = Math.max(8, W / 90);
+    bands.forEach(function (b) {
+      var base = H * b.y, top = [], bot = [], x, u, y, th, k;
+      for (x = 0; x <= W + step; x += step) {
+        u = x / W * Math.PI * 2 * b.f;
+        y = base + Math.sin(u + t * b.sp + b.ph) * b.amp + Math.sin(u * .5 - t * b.sp * .7) * b.amp * .6;
+        th = b.th + Math.sin(u * 1.3 + t * .3 + b.ph) * b.th * .5;
+        top.push([x, y]); bot.push([x, y + th]);
+      }
+      var g = cx.createLinearGradient(0, base - b.amp * 1.6, 0, base + b.amp * 1.6 + b.th * 1.5);
+      g.addColorStop(0, 'rgba(' + b.c + ',0)'); g.addColorStop(.25, 'rgba(' + b.c + ',.07)'); g.addColorStop(.5, 'rgba(' + b.c + ',.26)');
+      g.addColorStop(.75, 'rgba(' + b.c + ',.07)'); g.addColorStop(1, 'rgba(' + b.c + ',0)');
+      cx.beginPath();
+      for (k = 0; k < top.length; k++) k ? cx.lineTo(top[k][0], top[k][1]) : cx.moveTo(top[k][0], top[k][1]);
+      for (k = bot.length - 1; k >= 0; k--) cx.lineTo(bot[k][0], bot[k][1]);
+      cx.closePath(); cx.fillStyle = g; cx.fill();
+      cx.beginPath();
+      for (k = 0; k < top.length; k++) k ? cx.lineTo(top[k][0], top[k][1]) : cx.moveTo(top[k][0], top[k][1]);
+      cx.strokeStyle = 'rgba(' + ACC + ',.3)'; cx.lineWidth = 1.5; cx.stroke();
+    });
+  }
+  size(); draw(0);
+  addEventListener('resize', function () { size(); draw(0); });
+  if (!reduce) {
+    var t0 = performance.now();
+    (function frame(now) { if (live) draw((now - t0) / 1000); requestAnimationFrame(frame); })(t0);
+    new IntersectionObserver(function (e) { live = e[0].isIntersecting; }).observe(cv);
+  }
+
+  /* typing code editor */
+  var codeEl = document.getElementById('code'), testsEl = document.getElementById('tests');
+  var toks = [['c', '# HackerRank Round 1, December 26\n'], ['k', 'def '], ['', 'register(team):\n'], ['', '    fee = 0\n'], ['k', '    return '], ['', '"spot confirmed"']];
+  var tests = ['team registered', 'fee is ₹0', 'winners move to Round 2'];
+  var total = toks.reduce(function (a, t) { return a + t[1].length; }, 0);
+  function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function render(n, caret) {
+    var out = '', left = n;
+    toks.forEach(function (t) { if (left <= 0) return; var part = t[1].slice(0, left); left -= part.length; out += t[0] ? '<span class="' + t[0] + '">' + esc(part) + '</span>' : esc(part); });
+    codeEl.innerHTML = out + (caret ? '<span class="cursor-blink"></span>' : '');
+  }
+  testsEl.innerHTML = tests.map(function (t) { return '<li><b>PASS</b>' + t + '</li>'; }).join('') + '<li><b>3/3</b>tests passed</li>';
+  var lis = testsEl.querySelectorAll('li');
+  if (reduce) { render(total, false); lis.forEach(function (l) { l.classList.add('on'); }); }
+  else {
+    var n = 0;
+    (function type() {
+      render(n, true);
+      if (n < total) { n++; setTimeout(type, 32); }
+      else { var i = 0; (function show() { if (i < lis.length) { lis[i++].classList.add('on'); setTimeout(show, 420); } })(); }
+    })();
+  }
+
+  /* prize count-up */
+  var pz = document.getElementById('prize');
+  if (!reduce) {
+    pz.textContent = '₹0';
+    var counted = false;
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting || counted) return;
+      counted = true; o.disconnect();
+      var st = performance.now();
+      (function tick(now) {
+        var p = Math.min((now - st) / 1400, 1), v = Math.round(45000 * (1 - Math.pow(1 - p, 3)));
+        pz.textContent = '₹' + v.toLocaleString('en-IN');
+        if (p < 1) requestAnimationFrame(tick);
+      })(st);
+    }, { threshold: .4 }).observe(pz);
+  }
+
+  if (reduce) return;
+
+  /* title text scramble */
+  var h = document.getElementById('title'), final = h.textContent, chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', f = 0, total = 26;
+  var t = setInterval(function () {
+    var out = '', done = Math.floor(f / total * final.length);
+    for (var i = 0; i < final.length; i++) out += i < done ? final[i] : chars[Math.floor(Math.random() * chars.length)];
+    h.textContent = out;
+    if (++f > total) { clearInterval(t); h.textContent = final; }
+  }, 33);
+
+  /* tap ring */
+  addEventListener('pointerdown', function (e) {
+    var r = document.createElement('div');
+    r.className = 'tap-ripple'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    setTimeout(function () { r.remove(); }, 650);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
